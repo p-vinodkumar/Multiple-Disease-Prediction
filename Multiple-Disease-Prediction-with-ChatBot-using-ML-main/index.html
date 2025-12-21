@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediPredict AI - Disease Prediction System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="🏥" type="image/x-icon">
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <h1 class="hero-title">🏥 MediPredict AI</h1>
+        <p class="hero-subtitle">Advanced Machine Learning for Early Disease Detection</p>
+    </div>
+
+    <!-- Disease Selection Page -->
+    <div id="disease-selection">
+        <h2 class="section-title">🎯 Select Disease for Prediction</h2>
+        
+        <div class="disease-grid">
+            <!-- Multi-Disease Prediction -->
+            <div class="disease-card" onclick="showPrediction('multi-disease')">
+                <div>
+                    <div class="disease-icon">🔍</div>
+                    <div class="disease-name">Multi-Disease Prediction</div>
+                    <div class="disease-desc">AI-powered symptom analysis for multiple diseases</div>
+                    <div class="disease-details">Advanced machine learning model that analyzes your symptoms to predict potential diseases with high accuracy</div>
+                </div>
+                <button class="analyze-btn">🔬 Analyze Multi-Disease</button>
+            </div>
+
+            <!-- Diabetes -->
+            <div class="disease-card" onclick="showPrediction('diabetes')">
+                <div>
+                    <div class="disease-icon">🩺</div>
+                    <div class="disease-name">Diabetes</div>
+                    <div class="disease-desc">Type 2 diabetes risk assessment</div>
+                    <div class="disease-details">Evaluates blood glucose levels, BMI, family history, and lifestyle factors to predict diabetes risk</div>
+                </div>
+                <button class="analyze-btn">🔬 Analyze Diabetes</button>
+            </div>
+
+            <!-- Heart Disease -->
+            <div class="disease-card" onclick="showPrediction('heart')">
+                <div>
+                    <div class="disease-icon">❤️</div>
+                    <div class="disease-name">Heart Disease</div>
+                    <div class="disease-desc">Cardiovascular health evaluation</div>
+                    <div class="disease-details">Comprehensive heart health analysis using ECG data, blood pressure, cholesterol levels, and cardiac markers</div>
+                </div>
+                <button class="analyze-btn">🔬 Analyze Heart Disease</button>
+            </div>
+
+            <!-- Parkinson's Disease -->
+            <div class="disease-card" onclick="showPrediction('parkinson')">
+                <div>
+                    <div class="disease-icon">🧠</div>
+                    <div class="disease-name">Parkinson's Disease</div>
+                    <div class="disease-desc">Neurological movement disorder detection</div>
+                    <div class="disease-details">Voice pattern analysis and motor function assessment to detect early signs of Parkinson's disease</div>
+                </div>
+                <button class="analyze-btn">🔬 Analyze Parkinson's</button>
+            </div>
+
+            <!-- Liver Disease -->
+            <div class="disease-card" onclick="showPrediction('liver')">
+                <div>
+                    <div class="disease-icon">🫀</div>
+                    <div class="disease-name">Liver Disease</div>
+                    <div class="disease-desc">Hepatic function and health assessment</div>
+                    <div class="disease-details">Liver enzyme analysis, bilirubin levels, and protein markers to evaluate liver health and disease risk</div>
+                </div>
+                <button class="analyze-btn">🔬 Analyze Liver Disease</button>
+            </div>
+
+            <!-- Hepatitis -->
+            <div class="disease-card" onclick="showPrediction('hepatitis')">
+                <div>
+                    <div class="disease-icon">🦠</div>
+                    <div class="disease-name">Hepatitis</div>
+                    <div class="disease-desc">Viral hepatitis infection screening</div>
+                    <div class="disease-details">Blood marker analysis for hepatitis B and C detection using advanced biomarker patterns</div>
+                </div>
+                <button class="analyze-btn">🔬 Analyze Hepatitis</button>
+            </div>
+
+            <!-- Lung Cancer -->
+            <div class="disease-card" onclick="showPrediction('lung-cancer')">
+                <div>
+                    <div class="disease-icon">🫁</div>
+                    <div class="disease-name">Lung Cancer</div>
+                    <div class="disease-desc">Respiratory cancer risk evaluation</div>
+                    <div class="disease-details">Smoking history, environmental factors, and respiratory symptoms analysis for lung cancer screening</div>
+                </div>
+                <button class="analyze-btn">🔬 Analyze Lung Cancer</button>
+            </div>
+
+            <!-- Chronic Kidney Disease -->
+            <div class="disease-card" onclick="showPrediction('kidney')">
+                <div>
+                    <div class="disease-icon">🫘</div>
+                    <div class="disease-name">Chronic Kidney Disease</div>
+                    <div class="disease-desc">Renal function deterioration assessment</div>
+                    <div class="disease-details">Creatinine levels, blood pressure, and urinalysis to detect chronic kidney disease progression</div>
+                </div>
+                <button class="analyze-btn">🔬 Analyze Kidney Disease</button>
+            </div>
+
+            <!-- Breast Cancer -->
+            <div class="disease-card" onclick="showPrediction('breast-cancer')">
+                <div>
+                    <div class="disease-icon">🎗️</div>
+                    <div class="disease-name">Breast Cancer</div>
+                    <div class="disease-desc">Mammographic abnormality detection</div>
+                    <div class="disease-details">Cell nucleus characteristics analysis from fine needle aspirate for breast cancer diagnosis</div>
+                </div>
+                <button class="analyze-btn">🔬 Analyze Breast Cancer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diabetes Prediction Form -->
+    <div id="diabetes-form" class="content-card hidden">
+        <button class="back-btn" onclick="showSelection()">← Back to Disease Selection</button>
+        <h2>🩺 Diabetes Risk Assessment</h2>
+        
+        <form id="diabetes-prediction-form">
+            <div class="form-group">
+                <label for="name">👤 Enter your name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="pregnancies">🤰 Number of Pregnancies:</label>
+                    <input type="number" id="pregnancies" name="pregnancies" min="0" max="20" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="glucose">🍯 Glucose Level (mg/dL):</label>
+                    <input type="number" id="glucose" name="glucose" min="0" max="300" value="120">
+                </div>
+                <div class="form-group">
+                    <label for="blood-pressure">🩸 Blood Pressure (mmHg):</label>
+                    <input type="number" id="blood-pressure" name="blood-pressure" min="0" max="200" value="80">
+                </div>
+                <div class="form-group">
+                    <label for="skin-thickness">📏 Skin Thickness (mm):</label>
+                    <input type="number" id="skin-thickness" name="skin-thickness" min="0" max="100" value="20" step="0.1">
+                </div>
+                <div class="form-group">
+                    <label for="insulin">💉 Insulin Level (μU/mL):</label>
+                    <input type="number" id="insulin" name="insulin" min="0" max="900" value="80">
+                </div>
+                <div class="form-group">
+                    <label for="bmi">⚖️ BMI:</label>
+                    <input type="number" id="bmi" name="bmi" min="0" max="70" value="25" step="0.1">
+                </div>
+                <div class="form-group">
+                    <label for="diabetes-pedigree">🧬 Diabetes Pedigree Function:</label>
+                    <input type="number" id="diabetes-pedigree" name="diabetes-pedigree" min="0" max="3" value="0.5" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="age">🎂 Age:</label>
+                    <input type="number" id="age" name="age" min="1" max="120" value="25">
+                </div>
+            </div>
+            
+            <button type="submit" class="analyze-btn">🔬 Analyze Diabetes Risk</button>
+        </form>
+        
+        <div id="diabetes-result" class="hidden"></div>
+    </div>
+
+    <!-- Other disease forms would go here -->
+    <div id="other-forms" class="content-card hidden">
+        <button class="back-btn" onclick="showSelection()">← Back to Disease Selection</button>
+        <h2>🔬 Disease Analysis</h2>
+        <p>This feature is currently under development. Please use the Streamlit application for full functionality.</p>
+        <p>To run the full application:</p>
+        <ol>
+            <li>Open command prompt</li>
+            <li>Navigate to the project folder</li>
+            <li>Run: <code>streamlit run main_app.py</code></li>
+        </ol>
+    </div>
+
+    <!-- Footer -->
+    <div style="text-align: center; padding: 3rem 2rem; color: white; margin-top: 4rem;">
+        <p>🏥 MediPredict AI | Powered by Machine Learning & AI</p>
+        <p>⚠️ This tool is for educational purposes only. Always consult healthcare professionals for medical advice.</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
